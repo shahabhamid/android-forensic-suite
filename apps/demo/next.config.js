@@ -30,7 +30,7 @@ module.exports = pipe(
         basePath,
         pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
         reactStrictMode: false,
-        productionBrowserSourceMaps: true,
+        productionBrowserSourceMaps: false,
         experimental: {
             // Workaround https://github.com/vercel/next.js/issues/33914
             esmExternals: "loose",

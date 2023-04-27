@@ -14,6 +14,6 @@
 - Start server (Splitted Terminal)
 
     ```sh
-    $ cd apps/demo
+    $ cd apps
     $ npm run dev
     ```

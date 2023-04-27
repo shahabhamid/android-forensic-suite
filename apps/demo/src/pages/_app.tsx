@@ -109,7 +109,10 @@ const useClasses = makeStyles({
         ...shorthands.borderBottom("1px", "solid", "rgb(243, 242, 241)"),
     },
     hidden: {
-        display: "none",
+        width: '0px',
+        paddingRight: "0px",
+        overflowX: 'hidden',
+        overflowY: 'hidden',
     },
     title: {
         ...shorthands.padding("4px", "0"),
@@ -120,6 +123,7 @@ const useClasses = makeStyles({
         width: "270px",
         paddingRight: "8px",
         ...shorthands.borderRight("1px", "solid", "rgb(243, 242, 241)"),
+        overflowX: "auto",
         overflowY: "auto",
     },
 });
@@ -151,11 +155,14 @@ function App({ Component, pageProps }: AppProps) {
                 <link rel="manifest" href={basePath + "/manifest.json"} />
             </Head>
 
-            <Stack verticalFill>
+            <Stack verticalFill className='bg-image'>
                 <Stack
                     className={classes.titleContainer}
                     horizontal
                     verticalAlign="center"
+                    styles={{
+                        root: { background: 'white' },
+                    }}
                 >
                     <IconButton
                         checked={leftPanelVisible}
@@ -186,7 +193,7 @@ function App({ Component, pageProps }: AppProps) {
                         root: {
                             minHeight: 0,
                             overflow: "hidden",
-                            lineHeight: "1.5",
+                            lineHeight: "1.5"
                         },
                     }}
                 >
@@ -195,6 +202,9 @@ function App({ Component, pageProps }: AppProps) {
                             classes.leftColumn,
                             !leftPanelVisible && classes.hidden
                         )}
+                        styles={{
+                            root: { background: 'white', transition: 'all 0.3s ease-in-out' }
+                        }}
                     >
                         <Connect />
 
